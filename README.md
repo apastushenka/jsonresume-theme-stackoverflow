@@ -51,6 +51,7 @@ With stackoverflow theme it is possible to add:
 - `keywords` to each 'work', 'publication' and 'volunteer' item
 - `summary` to each 'interests' and 'education' item
 - `birth` to 'basics' (might be commonly used in Europe)
+- `pageBreakAfter` in `meta.theme` to force a page break after selected sections when exporting to PDF
 
 example of the extra `birth` object:
 
@@ -61,6 +62,18 @@ example of the extra `birth` object:
   "date": "1988"
 }
 ```
+
+example of `pageBreakAfter` (values are HTML section ids):
+
+```
+"meta": {
+  "theme": {
+    "pageBreakAfter": ["work", "education"]
+  }
+}
+```
+
+Available ids: `work`, `skills`, `projects`, `volunteer`, `education`, `awards`, `certificates`, `publications`, `languages`, `interests`, `references`.
 
 ## Contribution
 

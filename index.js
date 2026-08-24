@@ -20,8 +20,20 @@ Handlebars.registerHelper('paragraphSplit', paragraphSplit);
 Handlebars.registerHelper('toLowerCase', toLowerCase);
 Handlebars.registerHelper('spaceToDash', spaceToDash);
 
+function pageBreakCss(resume) {
+  const ids = resume.meta && resume.meta.theme && resume.meta.theme.pageBreakAfter;
+  if (!Array.isArray(ids) || ids.length === 0) return '';
+  // resume-cli PDFs emulate screen, so this must not be inside @media print.
+  // Break before the next sibling: Chromium ignores break-after on flex sections.
+  const rules = ids.map((id) => {
+    return `.section:has(#${id}) + * { break-before: page; page-break-before: always; }`;
+  });
+  return rules.join('\n');
+}
+
 function render(resume) {
   const css = readFileSync(`${__dirname}/style.css`, 'utf-8');
+  const extraCss = pageBreakCss(resume);
   const tpl = readFileSync(`${__dirname}/resume.hbs`, 'utf-8');
   const partialsDir = join(__dirname, 'theme/partials');
   const filenames = readdirSync(partialsDir);
@@ -36,7 +48,7 @@ function render(resume) {
   });
 
   return Handlebars.compile(tpl)({
-    css,
+    css: extraCss ? `${css}\n${extraCss}` : css,
     resume,
   });
 }
