@@ -73,7 +73,7 @@ example of `pageBreakAfter` (values are HTML section ids):
 }
 ```
 
-Available ids: `work`, `skills`, `projects`, `volunteer`, `education`, `awards`, `certificates`, `publications`, `languages`, `interests`, `references`.
+Available ids: `work`, `projects`, `volunteer`, `education`, `skills`, `awards`, `certificates`, `publications`, `languages`, `interests`, `references`.
 
 ## Contribution
 
