@@ -510,6 +510,11 @@ section .location {
   width: 100%;
 }
 
+#skills .name,
+#languages .language {
+  font-size: 1rem;
+}
+
 /* Skill chart */
 
 .level {
